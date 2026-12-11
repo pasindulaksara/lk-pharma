@@ -1,4 +1,3 @@
-
 import { Link } from "react-router";
 import {
   FiArrowUpRight,
@@ -19,6 +18,24 @@ export default function Footer() {
       behavior: "smooth",
     });
   };
+
+  const footerNavigation = [
+    ...navigation.filter(
+      (item) =>
+        item.path !== "/contact" &&
+        item.path !== "/privacy-policy" &&
+        item.path !== "/terms-of-use"
+    ),
+    {
+      label: "Privacy Policy",
+      path: "/privacy-policy",
+    },
+    {
+      label: "Terms of Use",
+      path: "/terms-of-use",
+    },
+    ...navigation.filter((item) => item.path === "/contact"),
+  ];
 
   return (
     <footer className="border-t border-slate-200 bg-[#F8FAFC]">
@@ -65,7 +82,7 @@ export default function Footer() {
             </h3>
 
             <ul className="space-y-3.5">
-              {navigation.map((item) => (
+              {footerNavigation.map((item) => (
                 <li key={item.path}>
                   <Link
                     to={item.path}

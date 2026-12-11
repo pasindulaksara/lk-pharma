@@ -10,6 +10,8 @@ const expertise = [
   "Laboratory Solutions",
   "Hospital Consumables",
   "Diagnostic Products",
+  "Life Science Reagents & Chemicals",
+  "Laboratory Software & Digital Solutions and Services"
 ];
 
 export default function AboutSection() {
